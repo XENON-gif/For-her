@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dear Butterfly</title><link rel="stylesheet" href="style.css"></head>
+<body class="love"><canvas class="bg" id="bf"></canvas>
+<div class="wrap"><div style="height:min(34vh,320px)"></div>
+<h1 class="title">DEAR BUTTERFLY</h1><p class="sub">a little gift for you</p>
+<div class="gift" id="gift"><div class="gbox"></div><div class="glid"></div></div>
+<button class="btn" id="b">🎁 Open</button></div>
+<script src="common.js"></script><script>
+ambient('petal');const c=$('#bf'),g=setup(c),W=c.width,H=c.height;let t=0;const t0=performance.now();
+(function a(n){t+=.03;const p=Math.min((n-t0)/4500,1),s=Math.min(H*.33/500,W*.8/480);g.clearRect(0,0,W,H);
+ NB(g,W/2,H*.3+Math.sin(t)*H*.012-s*20,s,.95+.05*Math.sin(t*3),p,t);requestAnimationFrame(a)})(t0);
+$('#b').onclick=()=>{$('#b').disabled=1;$('#gift').classList.add('open');setTimeout(()=>go('rose.html'),2200)};
+</script></body></html>

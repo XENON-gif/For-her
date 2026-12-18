@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>…</title><link rel="stylesheet" href="style.css"></head>
+<body class="sad m2"><canvas class="bg" id="bf"></canvas><div class="wrap"><div class="line" style="animation-delay:.5s">I held on, longer than I should have.</div><div class="line" style="animation-delay:2.5s">Some butterflies are meant to fly away.</div><div class="line" style="animation-delay:4.5s">And that is okay. It has to be.</div><button class="tap" id="n">the last page</button></div>
+<script src="common.js"></script><script>ambient('ash');const c=$('#bf'),g=setup(c),W=c.width,H=c.height;let t=0,x=W*.3;
+(function a(){t+=.03;x+=2.2;g.clearRect(0,0,W,H);g.globalAlpha=Math.max(.9-x/W*.6,0);
+ butterfly(g,x,H*.25+Math.sin(t)*H*.05,Math.min(W,H*1.6)/700,t*6,'#8a8aa0','#444');requestAnimationFrame(a)})();
+$('#n').onclick=()=>go('final.html')</script></body></html>

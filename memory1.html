@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>…</title><link rel="stylesheet" href="style.css"></head>
+<body class="sad m1"><canvas class="bg" id="bf"></canvas><div class="wrap"><div class="line" style="animation-delay:.5s">Once, you were the colour in every day.</div><div class="line" style="animation-delay:2.5s">Now I only watch it fade, quietly.</div><div class="line" style="animation-delay:4.5s">🌹 petals fall, even when no one is listening.</div><button class="tap" id="n">continue</button></div>
+<script src="common.js"></script><script>ambient('petal');const c=$('#bf'),g=setup(c),W=c.width,H=c.height;let t=0,x=W*.3;
+(function a(){t+=.03;x+=1.2;g.clearRect(0,0,W,H);g.globalAlpha=Math.max(.9-x/W*.6,0);
+ butterfly(g,x,H*.25+Math.sin(t)*H*.05,Math.min(W,H*1.6)/700,t*4,'#c9a0ff','#ff6fa8');requestAnimationFrame(a)})();
+$('#n').onclick=()=>go('memory2.html')</script></body></html>

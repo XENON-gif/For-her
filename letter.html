@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Letter</title><link rel="stylesheet" href="style.css"></head>
+<body class="letterbg"><canvas class="bg" id="x" style="display:none"></canvas>
+<div class="wrap"><div class="env"><div class="flap"></div><div class="paper" id="pp"></div></div>
+<button class="btn" id="hold">Ending (hold 15s)</button></div>
+<div id="lb"><i id="bar"></i></div><div id="lbt">keep holding…</div>
+<script src="common.js"></script><script>
+ambient('petal');
+/* ekhane = line ta apni replace korben; text auto wrap hoy, design noshto hobe na */
+$('#pp').textContent='='.repeat(420);
+const b=$('#hold'),lb=$('#lb'),bar=$('#bar'),lt=$('#lbt');let st=0,raf=0,done=0;
+function tick(){const k=Math.min((performance.now()-st)/15000,1);bar.style.width=k*100+'%';
+ if(k>=1){done=1;go('fiamanillah.html');return}raf=requestAnimationFrame(tick)}
+function start(e){e.preventDefault();if(done)return;st=performance.now();lb.style.display=lt.style.display='block';cancelAnimationFrame(raf);tick()}
+function stop(){if(done)return;cancelAnimationFrame(raf);bar.style.width='0';lb.style.display=lt.style.display='none'}
+b.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,stop));
+addEventListener('contextmenu',e=>e.preventDefault());
+</script></body></html>

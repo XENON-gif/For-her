@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rose</title><link rel="stylesheet" href="style.css"></head>
+<body class="love"><div class="wrap">
+<h1 class="title" style="font-size:clamp(28px,5vw,64px);text-shadow:0 0 14px #f33,0 0 34px #a00">The only rose I can give you right now.</h1>
+<canvas id="rc"></canvas>
+<button class="btn hidden fade" id="b">Continue</button></div>
+<script src="common.js"></script><script>
+ambient('petal');const c=$('#rc'),g=setup(c),W=c.width,H=c.height,P=[],S=Math.min(W,H*1.1),ps=Math.max(1.7,S/330);
+const cx=W/2,hy=H*.31,R=S*.25,rnd=Math.random;
+const red=(L,r)=>`hsl(${352+rnd()*14} 92% ${L+r*14+rnd()*6}%)`;
+function ell(x0,y0,rx,ry,rot,n,L){const cs=Math.cos(rot),sn=Math.sin(rot);for(let i=0;i<n;i++){const a=rnd()*6.283,r=Math.pow(rnd(),.4),x=Math.cos(a)*r*rx,y=Math.sin(a)*r*ry;
+ P.push({x:x0+x*cs-y*sn,y:y0+x*sn+y*cs,c:red(L,r),s:ps})}}
+for(let k=0;k<6;k++){const f=k*1.047+.3;ell(cx+Math.cos(f)*R*.7,hy+Math.sin(f)*R*.5,R*.6,R*.45,f,900,30)}
+for(let k=0;k<5;k++){const f=k*1.257+.8;ell(cx+Math.cos(f)*R*.42,hy+Math.sin(f)*R*.32,R*.46,R*.36,f,700,38)}
+for(let k=0;k<4;k++){const f=k*1.571+.2;ell(cx+Math.cos(f)*R*.2,hy+Math.sin(f)*R*.16,R*.32,R*.26,f,500,46)}
+ell(cx,hy,R*.2,R*.18,0,400,54);
+for(const d of[-1,0,1])ell(cx+d*R*.45,hy+R*.5,R*.62,R*.3,d*.35,800,36);
+function leaf(x0,y0,len,ang,wid,n){const cs=Math.cos(ang),sn=Math.sin(ang);for(let i=0;i<n;i++){const t=rnd(),v=(rnd()<.12?0:(rnd()<.5?-1:1)*Math.pow(rnd(),.5)),w=Math.sin(Math.PI*t)*wid,ax=t*len,ay=v*w;
+ P.push({x:x0+ax*cs-ay*sn,y:y0+ax*sn+ay*cs,c:`hsl(${100+rnd()*20} 90% ${42+rnd()*22}%)`,s:ps})}}
+const sx=u=>cx+Math.sin(u*2.4)*S*.015,y1=hy+R*.75,y2=H*.97;
+for(let i=0;i<1400;i++){const u=rnd();P.push({x:sx(u)+(rnd()-.5)*S*.012,y:y1+u*(y2-y1),c:`hsl(${105+rnd()*15} 95% ${48+rnd()*18}%)`,s:ps})}
+leaf(sx(.35),y1+(y2-y1)*.35,S*.27,Math.PI*.82,S*.075,1600);leaf(sx(.55),y1+(y2-y1)*.5,S*.22,Math.PI*.18,S*.06,1300);leaf(sx(.8),y1+(y2-y1)*.78,S*.2,Math.PI*.9,S*.055,1000);
+for(let i=0;i<500;i++){const a=.15*Math.PI+rnd()*.75*Math.PI;P.push({x:cx+S*.1+Math.cos(a)*S*.13,y:H*.91+Math.sin(a)*S*.06-S*.05,c:'#8dff55',s:ps})}
+const D=6000;P.forEach(p=>{p.d=(1-p.y/H)*D;p.sx=p.x+(rnd()-.5)*W*.5;p.sy=H+rnd()*H*.3;p.ph=rnd()*9});
+const K=Array.from({length:130},()=>({a:rnd()*6.283,r:R*(1.25+rnd()*1.1),v:(rnd()-.5)*.0004,ph:rnd()*9}));
+const t0=performance.now();let shown=0;
+(function f(n){const T=n-t0;g.clearRect(0,0,W,H);
+ for(const p of P){const k=Math.min(Math.max((T-p.d)/1100,0),1);if(k<=0)continue;const e=1-Math.pow(1-k,3);
+  let x=p.sx+(p.x-p.sx)*e,y=p.sy+(p.y-p.sy)*e;if(k==1){x+=Math.sin(T/700+p.ph)*1.4;y+=Math.cos(T/800+p.ph)*1.4}
+  g.globalAlpha=k;g.fillStyle=p.c;g.fillRect(x,y,p.s,p.s)}
+ if(T>D*.6)for(const q of K){const o=Math.min((T-D*.6)/1500,1)*(.5+.5*Math.sin(T/600+q.ph));g.globalAlpha=o;g.fillStyle='#ff3a3a';
+  const a=q.a+T*q.v;g.fillRect(cx+Math.cos(a)*q.r,hy+Math.sin(a)*q.r*.8-T*.004%40,ps*1.3,ps*1.3)}
+ if(!shown&&T>D+1300){shown=1;$('#b').classList.remove('hidden')}requestAnimationFrame(f)})(t0);
+$('#b').onclick=()=>go('password.html');
+</script></body></html>
